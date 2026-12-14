@@ -2,17 +2,16 @@
   "name": "starter",
   "private": true,
   "scripts": {
-    "dev": "index.js"
+    "dev": "node --watch --env-file=.env index.js",
+    "start": "node --env-file=.env index.js"
   },
   "version": "1.0.0",
   "main": "index.js",
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "" ,
+  "description": "",
   "type": "module",
-
-  
   "dependencies": {
     "@neondatabase/serverless": "0.10.1",
     "bcryptjs": "2.4.3",
