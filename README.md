@@ -24,8 +24,10 @@ Luego ejecuta:
 
 ```bash
 npm install
-node --env-file=.env index.js
+npm start
 ```
+
+Para reiniciar automáticamente al modificar el código, utiliza `npm run dev`.
 
 El servidor escucha en el puerto `3001`. La documentación de la API queda en `http://localhost:3001/api/home`.
 
