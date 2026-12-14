@@ -4,7 +4,7 @@ Proyecto académico de backend para una tienda. Implementa rutas de autenticaci�
 
 ## Tecnologías
 
-Node.js, Express, JavaScript, PostgreSQL (Neon), JWT y OpenAPI.
+Node.js, Express, JavaScript (módulos ES), PostgreSQL (Neon), JWT, bcryptjs, CORS, cookies y OpenAPI/Swagger UI.
 
 ## Estructura
 
@@ -30,6 +30,36 @@ node --env-file=.env index.js
 El servidor escucha en el puerto `3001`. La documentación de la API queda en `http://localhost:3001/api/home`.
 
 > Entrega académica de 2024. El repositorio documenta el trabajo realizado y no se presenta como servicio desplegado.
+
+## Arquitectura y flujo
+
+```mermaid
+flowchart LR
+    A[Frontend HTML y JavaScript] -->|HTTP / JSON| B[Express: rutas]
+    B --> C[Controladores]
+    C --> D[(PostgreSQL / Neon)]
+    B --- E[Middleware y autenticación JWT]
+```
+
+En el trabajo en equipo participé en las rutas, autenticación, catálogo y administración. La interfaz correspondiente se conserva en [Entrega4WEB](https://github.com/vigneauuu/Entrega4WEB).
+
+| Módulo | Operaciones documentadas en `api.yaml` |
+| --- | --- |
+| Autenticación | `POST /api/login`, `POST /api/signup` |
+| Catálogo | `GET /api/products`, `GET /api/product/{id}` |
+| Carrito | `GET /api/shoppingcart`, `POST /api/shoppingcart/{id}`, `DELETE /api/shoppingcart/{productId}` |
+| Compra y perfil | `POST /api/purchase`, `GET /api/profile` |
+| Administración | `GET /api/admin/total`, `POST /api/admin/products`, `POST /api/admin/product/{id}`, `DELETE /api/admin/products/{id}` |
+
+## Comprobación manual
+
+Con el servidor y una base de prueba configurados:
+
+```bash
+curl -i http://localhost:3001/api/products
+```
+
+Comprueba el estado HTTP y que la respuesta coincida con el contrato de la API. Usa Swagger UI para consultar los cuerpos y requisitos de autenticación antes de probar registro, carrito o administración. La ausencia del esquema de instalación impide garantizar una puesta en marcha desde cero; no se han ejecutado estas comprobaciones en esta revisión.
 
 ## Estado y seguridad
 
